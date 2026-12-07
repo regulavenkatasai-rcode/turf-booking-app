@@ -1,5 +1,7 @@
 package com.turfbooking.backend.controller;
 
+import com.turfbooking.backend.dto.BookingRequest;
+import com.turfbooking.backend.dto.BookingResponse;
 import com.turfbooking.backend.model.Booking;
 import com.turfbooking.backend.service.BookingService;
 import jakarta.websocket.server.PathParam;
@@ -8,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/bookings")
+@RequestMapping("/api/bookings")
 public class BookingController {
     private final BookingService bookingService;
 
@@ -16,13 +18,13 @@ public class BookingController {
         this.bookingService = bookingService;
     }
     @GetMapping
-    public List<Booking> getAllBookings(){
+    public List<BookingResponse> getAllBookings(){
         return bookingService.allBooking();
     }
 
     @PostMapping
-    public Booking create(@RequestBody Booking booking){
-        return bookingService.createBooking(booking);
+    public BookingResponse create(@RequestBody BookingRequest bookingRequest){
+        return bookingService.createBooking(bookingRequest);
     }
 
     @DeleteMapping("/{id}")
