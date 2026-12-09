@@ -35,9 +35,6 @@ public class BookingService {
 
     @Transactional
     public BookingResponse createBooking(BookingRequest bookingRequest) {
-        if(bookingRequest.getSlotId() == null){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Slot ID Not Fond");
-        }
         Slot slot = slotRepository.findById(bookingRequest.getSlotId()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "SLOT NOT FOUND"));
         if(slot.getStatus().equals("BOOKED")){
             throw new ResponseStatusException(HttpStatus.CONFLICT, "SLOT IS ALREADY BOOKED");
